@@ -12,6 +12,8 @@ GitHub Actions outage, so it was re-triggered by a later commit to `main`.
 
 ### Security
 
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
 Partially clears the conditions of the security review (WYREAI-711). The items
 under "Still open" are NOT done and must stay open until they are.
 
