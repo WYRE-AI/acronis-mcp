@@ -161,6 +161,7 @@ under "Still open" are NOT done and must stay open until they are.
   before rolling this out: with more than 1 active tenant at 0.5 Gi there are
   cold starts and `rate_limited` errors. The wrapper now starts with
   `--max-old-space-size=64 --max-semi-space-size=1` (Dockerfile `CMD`).
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
 
 ### Fixed
 
