@@ -1,6 +1,6 @@
 # Multi-stage build for efficient container size.
 # Build with: docker build --platform linux/amd64 -t acronis-mcp .
-FROM node:26-alpine AS builder
+FROM node:26.15.1-alpine AS builder
 
 ARG VERSION="unknown"
 ARG COMMIT_SHA="unknown"
@@ -31,7 +31,7 @@ RUN npm prune --omit=dev && npm cache clean --force
 RUN node scripts/verify-upstream.mjs
 
 # Production stage
-FROM node:26-alpine AS production
+FROM node:26.15.1-alpine AS production
 
 # Node >= 22 is required by the pinned upstream @acronis-platform/mcp.
 RUN apk -U upgrade --no-cache
