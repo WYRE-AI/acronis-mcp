@@ -12,6 +12,7 @@ GitHub Actions outage, so it was re-triggered by a later commit to `main`.
 
 ### Security
 
+- Node HTTP transport: replaced the Access-Control-Allow-Origin wildcard with an exact Origin allowlist (CORS_ALLOWED_ORIGINS) and Vary: Origin.
 
 - Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
 Partially clears the conditions of the security review (WYREAI-711). The items

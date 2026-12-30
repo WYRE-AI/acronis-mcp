@@ -147,6 +147,10 @@ function startStdioTransport(): void {
 }
 
 export async function startHttpTransport(): Promise<HttpServer> {
+  const corsOrigins = process.env.CORS_ALLOWED_ORIGINS?.trim();
+  const allowedOrigins = corsOrigins
+    ? new Set(corsOrigins.split(",").map((entry) => entry.trim()))
+    : undefined;
   const port = parseInt(process.env.MCP_HTTP_PORT || "8080", 10);
   const s2sSecret = resolveHttpS2sSecret();
   const host = resolveHttpBindHost(Boolean(s2sSecret));
@@ -163,8 +167,16 @@ export async function startHttpTransport(): Promise<HttpServer> {
   });
 
   const handleHttp = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
-    // CORS for claude.ai custom connectors — set on every response, before routing.
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    if (allowedOrigins) {
+      const vary = String(res.getHeader("Vary") ?? "").split(",");
+      if (!vary.some((field) => field.trim().toLowerCase() === "origin")) {
+        res.appendHeader("Vary", "Origin");
+      }
+      const origin = req.headers.origin;
+      if (origin && origin !== "*" && allowedOrigins.has(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+      }
+    }
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, DELETE");
     res.setHeader("Access-Control-Allow-Headers", CORS_ALLOW_HEADERS);
     res.setHeader("Access-Control-Max-Age", "86400");

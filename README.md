@@ -492,6 +492,7 @@ stored lowercase.
 | `MCP_ALLOW_INSECURE_DEV` | No | Set to `1` only for local development to start HTTP without `CONDUIT_S2S_SECRET`. The process logs a warning, does not enforce `X-Gateway-S2S`, and binds `127.0.0.1` only. A placeholder secret is still refused. |
 | `MCP_HTTP_HOST` | No | Bind address when a real `CONDUIT_S2S_SECRET` is set. Defaults to `127.0.0.1`. The container image sets `0.0.0.0`. |
 | `MCP_HTTP_PORT` | No | HTTP port. Defaults to `8080`. |
+| `CORS_ALLOWED_ORIGINS` | No | Comma-separated exact origins (case-sensitive). HTTP echoes a browser Origin only when listed. By default, no `Access-Control-Allow-Origin` header is sent. |
 | `LOG_LEVEL` | No | `debug`, `info` (default), `warn`, `error` |
 
 `/health` and `/healthz` stay unauthenticated and do not read credentials.
